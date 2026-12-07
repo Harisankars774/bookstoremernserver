@@ -1,12 +1,31 @@
-
+const users=require('../models/userModel')
+const bcrypt=require('bcrypt')
 //register 
 exports. registerController=async(req,res)=>
 {
     console.log("Inside register controller");
     console.log(req.body)
-    const{username,email,password,role}=req.body
+    const{username,email,password}=req.body
     //check email is in db
-    //if present,send response as please login
-    //if not,add all details to db,send response as newly inserted document details
-    res.status(201).json("Register request received")
+    const existingUser=await users.findOne({email})
+    if(existingUser)
+    {
+         //if present,send response as please login
+         res.status(409).json("User already exists...Please login")
+    }
+    else
+    {
+      //if not,add all details to db,send response as newly inserted document details
+       let encryptedPassword=await bcrypt.hash(password,10) //10 is salt value
+       const newUser=await users.create({
+        username,email,password:encryptedPassword
+       }) //username:username,email:email  .both key and value names are same.so we can give shorthand notation in that cases
+       res.status(201).json(newUser)
+    }
+    
+  
 }
+//login
+//user edit
+//admin edit
+

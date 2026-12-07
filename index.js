@@ -3,6 +3,7 @@ require('dotenv').config() //loads .env file contents in it to process.env by de
 const express=require('express')
 const cors=require('cors')
 const routes=require('./routes/allRoutes')
+require('./config/db')
 
 //create server using express package
 const server=express()
@@ -10,7 +11,7 @@ const server=express()
 //enable cors in server
 server.use(cors())
 //parse json to js content
-server.use(express.json)
+server.use(express.json())
 //use routes in server 
 server.use(routes)
 //setup a port number to run server in the Internet
