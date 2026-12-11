@@ -27,5 +27,5 @@ server.listen(PORT,()=>{
 server.get('/',(req,res)=>
 {
     res.status(200).send(`<h1>Server started and waiting for client request</h1>`)
-})  
+})   
 

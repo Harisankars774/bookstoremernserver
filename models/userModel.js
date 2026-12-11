@@ -29,4 +29,4 @@ const userSchema=new mongoose.Schema({
 
 const user=mongoose.model("users",userSchema) //create a model corresponding to userSchema
 
-module.exports=user 
+module.exports=user  
