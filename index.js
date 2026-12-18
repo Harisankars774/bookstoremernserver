@@ -14,6 +14,8 @@ server.use(cors())
 server.use(express.json())
 //use routes in server 
 server.use(routes)
+//handling static file/folder
+server.use('/uploads',express.static('./uploads'))  //to get file as url
 //setup a port number to run server in the Internet
 const PORT=process.env.PORT
 

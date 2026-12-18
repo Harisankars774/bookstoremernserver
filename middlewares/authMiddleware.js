@@ -23,4 +23,4 @@ const authMiddleware=(req,res,next)=>
      res.status(401).json("Authorization failed..Token missing")
    }
 }
-module.exports=authMiddleware  
+module.exports=authMiddleware    
