@@ -21,7 +21,7 @@ const filefilter=(req,file,callback)=>  //reject invalid formats like pdf
    {
      callback(null,false) 
    }
-}
+}    
 
 const multerMiddleware=multer({
     storage,filefilter  

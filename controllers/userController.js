@@ -4,7 +4,7 @@ const bcrypt=require('bcrypt')
 const jwt=require('jsonwebtoken')
 
 //register
-exports.registerController=async(req,res)=>
+exports.registerController=async(req,res)=> 
 {
     console.log("Inside register controller");
     console.log(req.body)
@@ -21,7 +21,7 @@ exports.registerController=async(req,res)=>
       const newUser=await users.create({
         username,email,password:encryptedPassword
       })
-      res.status(201).json(newUser)
+      res.status(201).json(newUser) 
     }
 }
 
@@ -79,7 +79,8 @@ exports.googleLoginController=async(req,res)=>
         const token=jwt.sign({usermail:newUser.email,role:newUser.role},process.env.JWTSECRET)
         res.status(200).json({user:newUser,token})
     }
-}  
+}   
+ 
 
 //user edit
 exports.userEditController=async(req,res)=>
@@ -89,15 +90,15 @@ exports.userEditController=async(req,res)=>
     console.log(req.file);
     console.log(req.payload);
    console.log(req.params); 
-    const{id}=req.params
+    const{id}=req.params 
     const email=req.payload
-    const{username,password,bio,role}=req.body  
+    const{username,password,bio,picture,role}=req.body  
     const encryptedPassword=await bcrypt.hash(password,10)
      const updatedPicture =req.file?req.file.filename:picture  //picture here contains empty string
      const updateUser=await users.findByIdAndUpdate({_id:id},{
         username,email,password:encryptedPassword,picture:updatedPicture,bio,role
      },{new:true})  
      res.status(200).json(updateUser) 
- }
+ }  
 
  
