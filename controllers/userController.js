@@ -24,7 +24,7 @@ exports.registerController=async(req,res)=>
       res.status(201).json(newUser) 
     }
 }
-
+      
 //login
 exports.loginController=async(req,res)=>
 {
@@ -99,6 +99,6 @@ exports.userEditController=async(req,res)=>
         username,email,password:encryptedPassword,picture:updatedPicture,bio,role
      },{new:true})  
      res.status(200).json(updateUser) 
- }  
+ }    
 
  
