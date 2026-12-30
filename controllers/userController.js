@@ -62,7 +62,7 @@ exports.googleLoginController=async(req,res)=>
     if(existingUser)
     {
         
-        const token=jwt.sign({usermail:existingUser.email,role:existingUser.role},process.env.JWTSECRET)
+        const token=jwt.sign({userMail:existingUser.email,role:existingUser.role},process.env.JWTSECRET)
         res.status(200).json({user:existingUser,token})
     }  
     else
@@ -76,11 +76,11 @@ exports.googleLoginController=async(req,res)=>
             picture
         })
 
-        const token=jwt.sign({usermail:newUser.email,role:newUser.role},process.env.JWTSECRET)
+        const token=jwt.sign({userMail:newUser.email,role:newUser.role},process.env.JWTSECRET)
         res.status(200).json({user:newUser,token})
     }
 }   
- 
+   
 
 //user edit
 exports.userEditController=async(req,res)=>

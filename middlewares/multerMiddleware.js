@@ -23,8 +23,8 @@ const filefilter=(req,file,callback)=>  //reject invalid formats like pdf
    }
 }    
 
-const multerMiddleware=multer({
-    storage,filefilter  
+const multerMiddleware=multer({  
+    storage,filefilter    
 })
 
 module.exports=multerMiddleware
