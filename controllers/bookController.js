@@ -27,3 +27,31 @@ exports.addBookController=async(req,res)=>
        res.status(201).json(newBook) 
     }
   }    
+
+  //get latest books
+  exports.getHomePageBookController=async(req,res)=>
+  {
+    console.log("Inside getHomePageBookController")
+    const homeBooks=await books.find().sort({_id:-1}).limit(4)
+    res.status(200).json(homeBooks) 
+  }
+
+  //get all books excluding login user uploaded book
+  exports.getBookPagesContoller=async(req,res)=>
+  {
+     console.log("Inside getBooksPageController")
+     const loginUserMail=req.payload
+     const allBooks=await books.find({sellerMail:{$ne:loginUserMail}})
+      res.status(200).json(allBooks)
+    }   
+
+ //get user uploaded books:display books uploaded by logined user
+  exports.getUserUploadBookContoller=async(req,res)=>
+  {
+     console.log("Inside getUserUploadBookController")
+     const loginUserMail=req.payload
+     const userUploadBooks=await books.find({sellerMail:loginUserMail})
+      res.status(200).json(userUploadBooks)
+    }   
+
+  

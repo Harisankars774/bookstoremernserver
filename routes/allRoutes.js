@@ -11,8 +11,19 @@ router.post('/login',userController.loginController)
 
 //google login
 router.post('/google-login',userController.googleLoginController) 
+
+//home books
+router.get('/home-books',bookController.getHomePageBookController)
+
+//--------------Authorized User..........
 //user edit
 router.put('/user/:id',authMiddleware,multerMiddleware.single('picture'),userController.userEditController)
 //add books
 router.post('/books',authMiddleware,multerMiddleware.array('uploadImages'),bookController.addBookController)
-module.exports=router   
+//get all books
+router.get('/all-books',authMiddleware,bookController.getBookPagesContoller)
+
+//get user uploaded books
+router.get('/user-books',authMiddleware,bookController.getUserUploadBookContoller)
+
+module.exports=router      
